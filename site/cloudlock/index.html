@@ -36,6 +36,7 @@
       "name": "CloudLock",
       "description": "An app locker for Android that asks you to name a cloud from a photo before a locked app opens. Learn 36 cloud types from the WMO International Cloud Atlas, the weather they bring and their look-alikes, with daily lessons and spaced review.",
       "url": "https://www.sinadehesh.com/cloudlock/",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.cloudlock.app",
       "applicationCategory": "EducationalApplication",
       "applicationSubCategory": "App blocker",
       "operatingSystem": "Android 8.0 or later",
@@ -62,7 +63,7 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "How can I try CloudLock before it launches?", "acceptedAnswer": { "@type": "Answer", "text": "Join the closed test: join our WhatsApp testers group at https://chat.whatsapp.com/JEVVEjH7SAAJiVL1E12KbD?mode=gi_t and send us your Gmail address; once we have added you, open https://play.google.com/apps/testing/com.cloudlock.app with the same Google account and tap “Become a tester”, then install CloudLock from Google Play. Keep it for 14 days and tell us what you think." } },
+        { "@type": "Question", "name": "Where can I get CloudLock?", "acceptedAnswer": { "@type": "Answer", "text": "CloudLock is free on Google Play, for phones with Android 8 or later. Open its Google Play page at https://play.google.com/store/apps/details?id=com.cloudlock.app or search Google Play for CloudLock." } },
         { "@type": "Question", "name": "What is CloudLock?", "acceptedAnswer": { "@type": "Answer", "text": "CloudLock is an app locker for Android. When you open an app you locked, it shows a cloud photo with four names, usually including its real look-alikes. Name it correctly and the app opens for 10 minutes." } },
         { "@type": "Question", "name": "Which clouds will I learn?", "acceptedAnswer": { "@type": "Answer", "text": "36 clouds from the WMO International Cloud Atlas: the 10 main types (cumulus, stratus, cirrus, cumulonimbus and the rest), their best-known species such as lenticular and towering cumulus, and special clouds like mammatus, shelf clouds, noctilucent clouds and fallstreak holes." } },
         { "@type": "Question", "name": "Can CloudLock forecast the weather?", "acceptedAnswer": { "@type": "Answer", "text": "No. It teaches what clouds usually mean, which is useful and fun, but only your local weather service can warn you about storms. In stormy weather, take shelter." } },
@@ -137,11 +138,7 @@ section { padding: 72px 0; }
 .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #6FB1E6, var(--blue)); color: #fff; font-weight: 900; margin-bottom: 14px; }
 .step h3 { font-size: 1.35rem; margin-bottom: 6px; }
 .step p { margin: 0; color: var(--muted); }
-ol.steps { list-style: none; padding: 0; margin: 0; }
-.step .btn { margin-top: 18px; padding: 11px 18px; }
 a.btn-soon { cursor: pointer; }
-.test-first { margin: 0 0 26px; padding: 14px 18px; border-left: 5px solid currentColor; border-radius: 10px; background: rgba(127, 127, 127, 0.14); font-size: 1.05rem; max-width: 46em; }
-.test-note { color: var(--muted); font-size: 0.95rem; margin: 22px 0 0; }
 .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .trio .card { background: #fff; border-radius: 24px; padding: 22px; text-align: center; box-shadow: 0 14px 30px -22px rgba(27, 74, 120, 0.5); }
 .trio .hand { font-size: 2.4rem; }
@@ -201,7 +198,7 @@ footer a { color: var(--muted); }
   <div class="wrap">
     <a class="brand" href="/cloudlock/"><img src="/cloudlock/img/icon-192.png" alt="" width="34" height="34">CloudLock</a>
     <nav aria-label="Page sections">
-      <a href="#test">Become a tester</a>
+      <a href="https://play.google.com/store/apps/details?id=com.cloudlock.app" target="_blank" rel="noopener">Get the app</a>
       <a href="#how">How it works</a>
       <a href="#read">Read the sky</a>
       <a href="#screenshots">Screenshots</a>
@@ -223,9 +220,9 @@ footer a { color: var(--muted); }
         <h1>Name the cloud.<br><em>Unlock your app.</em></h1>
         <p class="lead">Look up from your phone, literally. CloudLock turns every urge to scroll into a glance at the sky: a locked app shows a cloud photo and four names. Get it right and you’re in; get it wrong and you learn the difference, and what weather it means.</p>
         <div class="cta">
-          <a class="btn btn-soon" href="#test">
+          <a class="btn btn-soon" href="https://play.google.com/store/apps/details?id=com.cloudlock.app" target="_blank" rel="noopener">
             <svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path fill="#D6E6F5" d="M1 1.5 15 14 1 26.5c-.6-.3-1-1-1-1.8V3.3c0-.8.4-1.5 1-1.8Z"/><path fill="#FFD9A8" d="m19.3 9.8 4.6 2.6c1.5.8 1.5 2.4 0 3.2l-4.6 2.6L15 14Z"/><path fill="#FFFFFF" d="M1 1.5 15 14l4.3-4.2L3.6.6C2.6 0 1.7.9 1 1.5Z"/><path fill="#9CC8EE" d="M1 26.5 15 14l4.3 4.2-15.7 9.2c-1 .6-1.9.1-2.6-.9Z"/></svg>
-            <span><small>Help us launch</small><b>Become a tester</b></span>
+            <span><small>Get it on</small><b>Google Play</b></span>
           </a>
           <a class="btn btn-ghost" href="#how">See how it works</a>
         </div>
@@ -246,32 +243,6 @@ footer a { color: var(--muted); }
           <p>Clouds hint at the weather, but only your local weather service can warn you about storms. If a funnel, wall or shelf cloud is heading your way, go indoors. CloudLock says this in setup and on every cloud.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section id="test">
-    <div class="wrap">
-      <h2 class="section-title">Help us test CloudLock</h2>
-      <p class="section-lead">CloudLock is in its closed test on Google Play. Before an app can go public, Google needs real people to try it for 14 days. It’s free: send us your Gmail address, and once we’ve added you (usually within a day) you can install it.</p>
-      <p class="test-first"><b>Start by sending us your Gmail address.</b> You can’t join the test or install the app until we’ve added your address, so steps 2 and 3 only work after we reply on WhatsApp that you’re in.</p>
-      <ol class="steps">
-        <li class="step">
-          <h3>Send us your Gmail</h3>
-          <p>Join our WhatsApp group and send us the Gmail address you use on Google Play. We add it to the test, usually within a day, and reply when you’re in. One group covers all three of our app lockers.</p>
-          <a class="btn btn-ghost" href="https://chat.whatsapp.com/JEVVEjH7SAAJiVL1E12KbD?mode=gi_t" target="_blank" rel="noopener">Join on WhatsApp</a>
-        </li>
-        <li class="step">
-          <h3>After we reply: become a tester</h3>
-          <p>Only once we’ve told you you’re in: open CloudLock’s test page with that Google account and tap “Become a tester”. Before that, the page won’t let you join.</p>
-          <a class="btn btn-ghost" href="https://play.google.com/apps/testing/com.cloudlock.app" target="_blank" rel="noopener">Open the test page</a>
-        </li>
-        <li class="step">
-          <h3>Then install and use it</h3>
-          <p>Install CloudLock from Google Play, keep it for 14 days and answer a few cloud quizzes now and then. Spot something odd? Use “Send feedback” on its Play page.</p>
-          <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.cloudlock.app" target="_blank" rel="noopener">Install from Google Play</a>
-        </li>
-      </ol>
-      <p class="test-note">If the test page says you can’t join yet, we haven’t added your email yet: give us a little time, or check you sent the Gmail you use on Google Play. Testing is free; you don’t need to buy anything. Testing more than one app? Our <a href="/testers/">testers page</a> has all three.</p>
     </div>
   </section>
 
@@ -361,7 +332,7 @@ footer a { color: var(--muted); }
   <section id="faq" class="faq" style="padding-top: 0">
     <div class="wrap">
       <h2 class="section-title">Questions</h2>
-      <details><summary>How can I try CloudLock before it launches?</summary><p>Join the closed test: join our <a href="https://chat.whatsapp.com/JEVVEjH7SAAJiVL1E12KbD?mode=gi_t" target="_blank" rel="noopener">WhatsApp testers group</a> and send us your Gmail address; once we’ve added you, open <a href="https://play.google.com/apps/testing/com.cloudlock.app" target="_blank" rel="noopener">CloudLock’s test page</a> with the same Google account and tap “Become a tester”, then install CloudLock from Google Play. Keep it for 14 days and tell us what you think.</p></details>
+      <details><summary>Where can I get CloudLock?</summary><p>CloudLock is free on Google Play, for phones with Android 8 or later. Open <a href="https://play.google.com/store/apps/details?id=com.cloudlock.app" target="_blank" rel="noopener">its Google Play page</a>, or search Google Play for CloudLock.</p></details>
       <details open><summary>What is CloudLock?</summary><p>CloudLock is an app locker for Android. When you open an app you locked, it shows a cloud photo with four names, usually including its real look-alikes. Name it correctly and the app opens for 10 minutes.</p></details>
       <details><summary>Which clouds will I learn?</summary><p>36 clouds from the WMO International Cloud Atlas: the 10 main types (cumulus, stratus, cirrus, cumulonimbus and the rest), their best-known species such as lenticular and towering cumulus, and special clouds like mammatus, shelf clouds, noctilucent clouds and fallstreak holes.</p></details>
       <details><summary>Can CloudLock forecast the weather?</summary><p>No. It teaches what clouds usually mean, which is useful and fun, but only your local weather service can warn you about storms. In stormy weather, take shelter.</p></details>
@@ -373,8 +344,8 @@ footer a { color: var(--muted); }
   <section class="final">
     <div class="wrap">
       <h2 class="section-title">Trade a scroll for the sky</h2>
-      <p class="section-lead" style="margin-inline: auto">CloudLock is almost ready for Google Play. Help it get there.</p>
-      <div class="cta"><a class="btn btn-soon" href="#test"><span><small>Try it before launch</small><b>Become a tester</b></span></a></div>
+      <p class="section-lead" style="margin-inline: auto">CloudLock is free on Google Play, with no ads and no account.</p>
+      <div class="cta"><a class="btn btn-soon" href="https://play.google.com/store/apps/details?id=com.cloudlock.app" target="_blank" rel="noopener"><span><small>Get it on</small><b>Google Play</b></span></a></div>
       <div class="sisters">
         <a class="sister flora" href="/floralock/"><img src="/floralock/img/icon-192.png" alt="" width="56" height="56"><div><b>FloraLock</b><span>Learn 70 flowers, houseplants and trees →</span></div></a>
         <a class="sister shroom" href="/shroomlock/"><img src="/shroomlock/img/icon-192.png" alt="" width="56" height="56"><div><b>ShroomLock</b><span>Learn 71 mushrooms and their look-alikes →</span></div></a>

@@ -36,6 +36,7 @@
       "name": "ShroomLock",
       "description": "An app locker for Android that asks you to name a mushroom from a photo before a locked app opens. Learn 71 fungi with field clues, edibility and their real look-alikes, using daily lessons and spaced review.",
       "url": "https://www.sinadehesh.com/shroomlock/",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.shroomlock.app",
       "applicationCategory": "EducationalApplication",
       "applicationSubCategory": "App blocker",
       "operatingSystem": "Android 8.0 or later",
@@ -62,7 +63,7 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "How can I try ShroomLock before it launches?", "acceptedAnswer": { "@type": "Answer", "text": "Join the closed test: join our WhatsApp testers group at https://chat.whatsapp.com/JEVVEjH7SAAJiVL1E12KbD?mode=gi_t and send us your Gmail address; once we have added you, open https://play.google.com/apps/testing/com.shroomlock.app with the same Google account and tap “Become a tester”, then install ShroomLock from Google Play. Keep it for 14 days and tell us what you think." } },
+        { "@type": "Question", "name": "Where can I get ShroomLock?", "acceptedAnswer": { "@type": "Answer", "text": "ShroomLock is free on Google Play, for phones with Android 8 or later. Open its Google Play page at https://play.google.com/store/apps/details?id=com.shroomlock.app or search Google Play for ShroomLock." } },
         { "@type": "Question", "name": "What is ShroomLock?", "acceptedAnswer": { "@type": "Answer", "text": "ShroomLock is an app locker for Android. When you open an app you locked, it shows a mushroom photo with four names, usually including its real look-alikes. Name it correctly and the app opens for 10 minutes." } },
         { "@type": "Question", "name": "Can I use ShroomLock to decide which mushrooms are safe to eat?", "acceptedAnswer": { "@type": "Answer", "text": "No. ShroomLock teaches recognition, not foraging. Photos can’t show smell, spore print or what grows underground, and some deadly mushrooms look like edible ones. Never eat a wild mushroom because of an app; have every find checked in person by an expert." } },
         { "@type": "Question", "name": "Is ShroomLock free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The free version locks up to 2 apps and teaches 35 gilled mushrooms. ShroomLock Plus is an optional upgrade that adds unlimited apps and 36 more fungi: boletes, brackets, chanterelles, morels, puffballs and more. Buy it once, or pay monthly and cancel anytime. No ads." } },
@@ -130,11 +131,7 @@ section { padding: 72px 0; }
 .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--rust); color: #fff; font-weight: 800; margin-bottom: 14px; }
 .step h3 { font-size: 1.4rem; margin-bottom: 6px; }
 .step p { margin: 0; color: var(--muted); }
-ol.steps { list-style: none; padding: 0; margin: 0; }
-.step .btn { margin-top: 18px; padding: 11px 18px; }
 a.btn-soon { cursor: pointer; }
-.test-first { margin: 0 0 26px; padding: 14px 18px; border-left: 5px solid currentColor; border-radius: 10px; background: rgba(127, 127, 127, 0.14); font-size: 1.05rem; max-width: 46em; }
-.test-note { color: var(--muted); font-size: 0.95rem; margin: 22px 0 0; }
 .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .feature { padding: 24px; border-radius: 20px; background: linear-gradient(160deg, rgba(196, 106, 60, 0.14), rgba(255, 255, 255, 0.02)); border: 1px solid var(--line); }
 .feature .ico { font-size: 1.8rem; }
@@ -188,7 +185,7 @@ footer a { color: var(--muted); }
   <div class="wrap">
     <a class="brand" href="/shroomlock/"><img src="/shroomlock/img/icon-192.png" alt="" width="34" height="34">ShroomLock</a>
     <nav aria-label="Page sections">
-      <a href="#test">Become a tester</a>
+      <a href="https://play.google.com/store/apps/details?id=com.shroomlock.app" target="_blank" rel="noopener">Get the app</a>
       <a href="#how">How it works</a>
       <a href="#lookalikes">Look-alikes</a>
       <a href="#screenshots">Screenshots</a>
@@ -207,9 +204,9 @@ footer a { color: var(--muted); }
         <h1>Name the mushroom.<br><em>Unlock your app.</em></h1>
         <p class="lead">ShroomLock swaps mindless scrolling for a walk in the woods. A locked app shows a mushroom photo and four names, and the wrong ones are its real look-alikes. Get it right and you’re in; get it wrong and you learn how to tell them apart.</p>
         <div class="cta">
-          <a class="btn btn-soon" href="#test">
+          <a class="btn btn-soon" href="https://play.google.com/store/apps/details?id=com.shroomlock.app" target="_blank" rel="noopener">
             <svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path fill="#2A1810" d="M1 1.5 15 14 1 26.5c-.6-.3-1-1-1-1.8V3.3c0-.8.4-1.5 1-1.8Z"/><path fill="#7A4527" d="m19.3 9.8 4.6 2.6c1.5.8 1.5 2.4 0 3.2l-4.6 2.6L15 14Z"/><path fill="#5A3420" d="M1 1.5 15 14l4.3-4.2L3.6.6C2.6 0 1.7.9 1 1.5Z"/><path fill="#3E2416" d="M1 26.5 15 14l4.3 4.2-15.7 9.2c-1 .6-1.9.1-2.6-.9Z"/></svg>
-            <span><small>Help us launch</small><b>Become a tester</b></span>
+            <span><small>Get it on</small><b>Google Play</b></span>
           </a>
           <a class="btn btn-ghost" href="#how">See how it works</a>
         </div>
@@ -230,32 +227,6 @@ footer a { color: var(--muted); }
           <p>Never eat a wild mushroom because an app or a photo says it’s edible. Photos can’t show smell, spore print or what grows underground, and some deadly mushrooms look like edible ones. ShroomLock says this in setup, on every lesson card and on every mushroom page. Have every find checked in person by an expert.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section id="test">
-    <div class="wrap">
-      <h2 class="section-title">Help us test ShroomLock</h2>
-      <p class="section-lead">ShroomLock is in its closed test on Google Play. Before an app can go public, Google needs real people to try it for 14 days. It’s free: send us your Gmail address, and once we’ve added you (usually within a day) you can install it.</p>
-      <p class="test-first"><b>Start by sending us your Gmail address.</b> You can’t join the test or install the app until we’ve added your address, so steps 2 and 3 only work after we reply on WhatsApp that you’re in.</p>
-      <ol class="steps">
-        <li class="step">
-          <h3>Send us your Gmail</h3>
-          <p>Join our WhatsApp group and send us the Gmail address you use on Google Play. We add it to the test, usually within a day, and reply when you’re in. One group covers all three of our app lockers.</p>
-          <a class="btn btn-ghost" href="https://chat.whatsapp.com/JEVVEjH7SAAJiVL1E12KbD?mode=gi_t" target="_blank" rel="noopener">Join on WhatsApp</a>
-        </li>
-        <li class="step">
-          <h3>After we reply: become a tester</h3>
-          <p>Only once we’ve told you you’re in: open ShroomLock’s test page with that Google account and tap “Become a tester”. Before that, the page won’t let you join.</p>
-          <a class="btn btn-ghost" href="https://play.google.com/apps/testing/com.shroomlock.app" target="_blank" rel="noopener">Open the test page</a>
-        </li>
-        <li class="step">
-          <h3>Then install and use it</h3>
-          <p>Install ShroomLock from Google Play, keep it for 14 days and answer a few mushroom quizzes now and then. Spot something odd? Use “Send feedback” on its Play page.</p>
-          <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.shroomlock.app" target="_blank" rel="noopener">Install from Google Play</a>
-        </li>
-      </ol>
-      <p class="test-note">If the test page says you can’t join yet, we haven’t added your email yet: give us a little time, or check you sent the Gmail you use on Google Play. Testing is free; you don’t need to buy anything. Testing more than one app? Our <a href="/testers/">testers page</a> has all three.</p>
     </div>
   </section>
 
@@ -346,7 +317,7 @@ footer a { color: var(--muted); }
   <section id="faq" class="faq" style="padding-top: 0">
     <div class="wrap">
       <h2 class="section-title">Questions</h2>
-      <details><summary>How can I try ShroomLock before it launches?</summary><p>Join the closed test: join our <a href="https://chat.whatsapp.com/JEVVEjH7SAAJiVL1E12KbD?mode=gi_t" target="_blank" rel="noopener">WhatsApp testers group</a> and send us your Gmail address; once we’ve added you, open <a href="https://play.google.com/apps/testing/com.shroomlock.app" target="_blank" rel="noopener">ShroomLock’s test page</a> with the same Google account and tap “Become a tester”, then install ShroomLock from Google Play. Keep it for 14 days and tell us what you think.</p></details>
+      <details><summary>Where can I get ShroomLock?</summary><p>ShroomLock is free on Google Play, for phones with Android 8 or later. Open <a href="https://play.google.com/store/apps/details?id=com.shroomlock.app" target="_blank" rel="noopener">its Google Play page</a>, or search Google Play for ShroomLock.</p></details>
       <details open><summary>What is ShroomLock?</summary><p>ShroomLock is an app locker for Android. When you open an app you locked, it shows a mushroom photo with four names, usually including its real look-alikes. Name it correctly and the app opens for 10 minutes.</p></details>
       <details><summary>Can I use ShroomLock to decide which mushrooms are safe to eat?</summary><p>No. ShroomLock teaches recognition, not foraging. Photos can’t show smell, spore print or what grows underground, and some deadly mushrooms look like edible ones. Never eat a wild mushroom because of an app; have every find checked in person by an expert.</p></details>
       <details><summary>Is ShroomLock free?</summary><p>Yes. The free version locks up to 2 apps and teaches 35 gilled mushrooms. ShroomLock Plus is an optional upgrade that adds unlimited apps and 36 more fungi: boletes, brackets, chanterelles, morels, puffballs and more. Buy it once, or pay monthly and cancel anytime. No ads.</p></details>
@@ -358,8 +329,8 @@ footer a { color: var(--muted); }
   <section class="final">
     <div class="wrap">
       <h2 class="section-title">Trade a scroll for a chanterelle</h2>
-      <p class="section-lead" style="margin-inline: auto">ShroomLock is almost ready for Google Play. Help it get there.</p>
-      <div class="cta"><a class="btn btn-soon" href="#test"><span><small>Try it before launch</small><b>Become a tester</b></span></a></div>
+      <p class="section-lead" style="margin-inline: auto">ShroomLock is free on Google Play, with no ads and no account.</p>
+      <div class="cta"><a class="btn btn-soon" href="https://play.google.com/store/apps/details?id=com.shroomlock.app" target="_blank" rel="noopener"><span><small>Get it on</small><b>Google Play</b></span></a></div>
       <a class="sister" href="/floralock/">
         <img src="/floralock/img/icon-192.png" alt="" width="64" height="64">
         <div><b>Prefer flowers?</b><span>Meet FloraLock, ShroomLock’s sister app for 70 flowers, houseplants and trees →</span></div>
