@@ -11,6 +11,7 @@ The originals are not in this repo (they are big):
     rose-girl.jpg    Merge Keeper's key art (animal-farm-merge/assets/raw/icon_rose_girl.jpg)
     gem-jar.webp     Gem Jar's key art (Happy-Fruit-merge/assets/fixes/fix6_feature_graphic.webp)
     cupid.png        OopsCupid's own mark (OopsCupid/public/logo.png)
+    diamond.png      The Diamond of Gem Jar (Happy-Fruit-merge/assets/rocks/12_diamond.png)
 A CC BY photo needs its credit: it stands at the bottom of the page.
 """
 import sys
@@ -159,6 +160,12 @@ def jar():
     save(crop(im, 0, 0, 1024, 1024, 1300), 'jar-wide.webp', 70)
 
 
-for make in (milkyway, nightclouds, cupid, oopsicon, cloud, shroom, roses, jar):
+
+def diamond():
+    im = Image.open(SRC / 'diamond.png').convert('RGBA')
+    save(im.crop(im.getbbox()), 'diamond.webp', 80)   # it is small already: only the empty edge goes
+
+
+for make in (milkyway, nightclouds, cupid, oopsicon, cloud, shroom, roses, jar, diamond):
     if ONLY in (None, make.__name__):
         make()
