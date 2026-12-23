@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the hills, the farm, the pines and the roots of the page with all the apps (site/links/img/*.svg).
+"""Draws the hills, the farm, the pines, the roots and the crystals of the page with all the apps (site/links/img/*.svg).
 
     python3 scripts/links-page/land.py
 
@@ -84,12 +84,11 @@ def farm(line, colour, lit):
                f'M{tx - 17} {n(ty - 88)}v-32a17 19 0 0 1 34 0v32z"/>')
     out.append(f'<path fill="{colour}" d="M{tx - 1.3} {n(ty - 226)}h2.6v24h-2.6zM{tx - 15} {n(ty - 224)}h20v-5l11 6-11 6v-5h-20z"/>')
     out.append(f'<path fill="{lit}" d="M{tx - 6} {n(ty - 58)}h12v17h-12z"/>')
-    # The windmill.
+    # The windmill. Its sails turn, so the page itself draws them on this spot.
     wx = 1455
     wy = line(wx) + 10
     out.append(f'<path fill="{colour}" d="M{wx - 26} {n(wy)}l10-104q16-20 32 0l10 104z"/>')
-    blades = ''.join(f'<path d="M-3 0L-3.6-82h12V-8z" transform="rotate({a})"/>' for a in (22, 112, 202, 292))
-    out.append(f'<g fill="{colour}" transform="translate({wx} {n(wy - 104)})">{blades}<circle r="5"/></g>')
+    print(f'sails of the windmill: x {wx}, y {n(wy - 104)}')
     out.append(f'<path fill="{lit}" d="M{wx - 5} {n(wy - 52)}h10v13h-10z"/>')
     return ''.join(out)
 
@@ -149,6 +148,51 @@ def stars():
     print(f'{"stars.svg":18} {len(text) // 1024} KB')
 
 
+def mix(a, b, t):
+    return '#' + ''.join(f'{round(int(a[i:i + 2], 16) * (1 - t) + int(b[i:i + 2], 16) * t):02x}' for i in (1, 3, 5))
+
+
+def crystals():
+    """A cluster of amethysts that grows up out of the floor of the cave, 1160 x 520, dark at its foot."""
+    w, h = 1160, 520
+    # Each face runs from the dark of the cave at its foot to its own violet at the tip: back row, middle row, front row.
+    rows = (('#32146a', '#45208c', '#2a1058'), ('#5a2bb0', '#7a45d6', '#43208a'), ('#8d55ea', '#c49bff', '#6533bd'))
+    defs, out = [], []
+    for r, faces in enumerate(rows):
+        for f, colour in enumerate(faces):
+            defs.append(f'<linearGradient id="g{r}{f}" x1="0" y1="1" x2="0" y2="0"><stop offset=".05" stop-color="#150b1c"/>'
+                        f'<stop offset=".8" stop-color="{colour}"/><stop offset="1" stop-color="{mix(colour, "#c3a0ff", 0.2)}"/></linearGradient>')
+
+    def crystal(x, angle, length, width, r):
+        half, tip = width / 2, width * R.uniform(0.95, 1.25)
+        turn = R.uniform(-0.12, 0.12)
+        a, b, c, d = -half, half * (-0.36 + turn), half * (0.42 + turn), half
+        top = (half * R.uniform(-0.15, 0.2), -length)
+        sa, sb, sc, sd = (-(length - tip * k) for k in (1.0, 1.32, 1.2, 0.86))
+        face = lambda f, pts: f'<path fill="url(#g{r}{f})" d="{path(pts)}"/>'
+        glow = ('#8a5cff', '#c3a0ff', '#ffffff')[r]
+        lit = mix(rows[r][1], glow, 0.55)
+        body = (face(0, [(a, 0), (b, 0), (b, sb), (a, sa)]) + face(1, [(b, 0), (c, 0), (c, sc), (b, sb)])
+                + face(2, [(c, 0), (d, 0), (d, sd), (c, sc)])
+                + f'<path fill="{mix(rows[r][0], glow, 0.2)}" d="{path([(a, sa), (b, sb), top])}"/>'
+                + f'<path fill="{mix(rows[r][1], glow, 0.5)}" d="{path([(b, sb), (c, sc), top])}"/>'
+                + f'<path fill="{mix(rows[r][2], glow, 0.12)}" d="{path([(c, sc), (d, sd), top])}"/>'
+                + f'<path fill="none" stroke="{lit}" stroke-width="1.6" stroke-linejoin="round" opacity=".7" '
+                  f'd="M{n(b)} {n(sb * 0.35)}L{n(b)} {n(sb)}L{n(a)} {n(sa)}M{n(b)} {n(sb)}L{n(c)} {n(sc)}L{n(d)} {n(sd)}M{n(b)} {n(sb)}L{n(top[0])} {n(top[1])}L{n(c)} {n(sc)}"/>')
+        out.append(f'<g transform="translate({n(x + 130)} {h + 30}) rotate({n(angle)})">{body}</g>')
+
+    for x, angle, length, width in ((120, -34, 330, 62), (250, -22, 420, 74), (420, -6, 500, 86), (590, 9, 460, 80), (740, 25, 400, 70), (850, 38, 300, 58)):
+        crystal(x, angle, length, width, 0)
+    for x, angle, length, width in ((60, -42, 250, 60), (210, -27, 340, 78), (350, -11, 400, 88), (530, 5, 430, 92), (690, 18, 350, 82), (830, 34, 270, 64)):
+        crystal(x, angle, length, width, 1)
+    for x, angle, length, width in ((140, -36, 210, 58), (290, -18, 270, 76), (450, -3, 320, 90), (610, 13, 280, 78), (770, 30, 215, 60)):
+        crystal(x, angle, length, width, 2)
+    text = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}"><defs>{"".join(defs)}</defs>{"".join(out)}</svg>'
+    (OUT / 'crystals.svg').write_text(text)
+    print(f'{"crystals.svg":18} {len(text) // 1024} KB')
+
+
 land()
 roots()
 stars()
+crystals()

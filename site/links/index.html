@@ -51,12 +51,12 @@ body { background: #050714; color: var(--milk); font: 500 17px/1.5 Hanken, syste
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; border-radius: 6px; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; }
 h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: -.012em; text-wrap: balance; }
-h2 { font-size: clamp(2.9rem, 15.2vw, 7rem); line-height: .94; }
+h2 { font-size: clamp(2.5rem, 15.2vw, 6rem); line-height: .94; }
 p { text-wrap: pretty; }
 
-.world { position: relative; overflow: hidden; }
+.world { position: relative; isolation: isolate; overflow: hidden; overflow: clip; }   /* clip: the wide scenery can never be pushed sideways */
 .scene { position: relative; isolation: isolate; }
 /* The words: one narrow column on a phone, room to the side on a computer. */
 .words { position: relative; width: min(100% - 44px, 440px); margin-inline: auto; }
@@ -67,7 +67,7 @@ p { text-wrap: pretty; }
 .pic img { object-fit: cover; }
 
 /* Buttons: one main look on every height, so that it is always clear where to tap. */
-.go { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 60px; padding: 14px 24px; margin-top: 22px; border: 0; border-radius: 999px; background: var(--milk); color: var(--ink); font-weight: 750; font-size: 1.08rem; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; box-shadow: 0 16px 40px -12px rgba(0, 0, 0, .55); transition: transform .25s var(--ease), background .2s; }
+.go { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 60px; padding: 14px 24px; margin-top: 22px; border: 0; border-radius: 999px; background: var(--milk); color: var(--ink); font-weight: 750; font-size: 1.08rem; line-height: 1.2; text-align: center; text-wrap: balance; text-decoration: none; cursor: pointer; box-shadow: 0 16px 40px -12px rgba(0, 0, 0, .55); transition: transform .25s var(--ease), background .2s; }
 .go:active { transform: scale(.97); }
 .go.quiet { margin-top: 12px; background: transparent; color: var(--milk); box-shadow: inset 0 0 0 2px rgba(255, 243, 224, .55); }
 .go svg { flex: none; width: 18px; height: 18px; fill: currentColor; }
@@ -81,44 +81,58 @@ p { text-wrap: pretty; }
 .js .fact:not(.seen)::before { transform: scaleY(0); }
 
 /* 1. Space */
-.space { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding: 26px 0 120px; }
-.space .pic img { object-position: 50% 30%; }
-.stars { position: absolute; inset: 0; z-index: -1; background: url(/links/img/stars.svg) 50% 0 / 900px 1500px; }
+/* This one scene does not close itself off (isolation), so that the glow of the Earth, which belongs to the next scene,
+   lies between its sky and its words. */
+.space { isolation: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding: 26px 0 120px; }
+.space .pic { bottom: -240px; height: auto; }   /* the sky goes on behind the edge of the Earth, which hangs lower at the sides */
+.space .pic img { object-position: 100% 0; }
+.stars { position: absolute; inset: 0; z-index: -1; background: url(/links/img/stars.svg) 50% 0 / 900px 1500px; -webkit-mask: linear-gradient(#000 40%, transparent 72%); mask: linear-gradient(#000 40%, transparent 72%); }
+.stars::after { content: ""; position: absolute; inset: 0; background: url(/links/img/stars.svg) 210px 640px / 900px 1500px; animation: twinkle 3.6s ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: .1; } to { opacity: 1; } }
+.falling { position: absolute; z-index: -1; top: 15%; right: 4%; width: 130px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #fff, rgba(200, 220, 255, 0)); opacity: 0; transform: rotate(-32deg); animation: fall 9s 1.6s ease-in infinite; }
+@keyframes fall { 0% { opacity: 0; transform: rotate(-32deg) translateX(60px); } 2% { opacity: 1; } 8%, 100% { opacity: 0; transform: rotate(-32deg) translateX(-330px); } }
 .me { display: flex; align-items: center; gap: 12px; width: min(100% - 44px, 440px); margin-inline: auto; font-weight: 700; }
 .me img { width: 40px; height: 40px; border-radius: 50%; }
 .me span { display: block; font-weight: 500; font-size: .88rem; line-height: 1.3; color: var(--soft); }
+.space .me, .space .words, .space .home, .space .hint { position: relative; z-index: 1; }
 .space .words { margin-block: auto; padding-block: 34px 22px; }
-h1 { font-size: clamp(2.9rem, 14vw, 6.6rem); line-height: .95; }
-.space .lead { max-width: 21em; }
-.home { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; width: min(100% - 32px, 440px); margin-inline: auto; padding: 0; list-style: none; }
-.home a { display: block; text-align: center; text-decoration: none; font-weight: 650; font-size: .78rem; line-height: 1.2; }
-.home img { width: 100%; max-width: 62px; height: auto; margin: 0 auto 8px; border-radius: 24%; box-shadow: 0 10px 24px rgba(0, 0, 0, .5); transition: transform .3s var(--ease); }
+h1 { font-size: clamp(2.2rem, 12.5vw, 6.6rem); line-height: 1.02; }
+h1 span { display: block; white-space: nowrap; }
+.space .lead { max-width: 21em; text-shadow: 0 0 14px rgba(5, 7, 20, .8); }
+.home { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; width: min(100% - 32px, 440px); margin-inline: auto; padding: 0; list-style: none; }
+.home a { display: block; text-align: center; text-decoration: none; font-weight: 650; font-size: clamp(.68rem, 3.1vw, .78rem); line-height: 1.2; margin-inline: -5px; }
+.home img { width: calc(100% - 10px); max-width: 62px; height: auto; margin: 0 auto 8px; border-radius: 24%; box-shadow: 0 10px 24px rgba(0, 0, 0, .5); transition: transform .3s var(--ease); }
 .home a:active img { transform: scale(.92); }
 .ios-only, .it-only { display: none; }
 .ios .ios-only { display: block; }
 .it .it-only { display: flex; }
-.space .hint { width: min(100% - 44px, 440px); margin: 16px auto 0; font-size: .92rem; line-height: 1.4; color: var(--soft); }
+.space .hint { width: min(100% - 44px, 440px); margin: 16px auto 0; font-size: .92rem; line-height: 1.4; text-shadow: 0 0 5px #050714, 0 0 16px #050714; }
 
-/* 2. The night sky. The edge of the Earth is one very large circle with a glow around it. */
-.night { margin-top: -78px; }
-.rim { position: absolute; z-index: -3; top: 0; left: 50%; width: 260vw; height: 200%; margin-left: -130vw; border-radius: 50%; background: #1b3f9c; box-shadow: 0 0 0 1.5px rgba(200, 230, 255, .95), 0 -4px 26px 5px rgba(130, 195, 255, .85), 0 -14px 90px 26px rgba(70, 130, 255, .45), 0 -40px 220px 80px rgba(40, 80, 230, .25); }
-.air { position: absolute; inset: 0; z-index: -2; clip-path: ellipse(130vw 100% at 50% 100%); background: linear-gradient(#5f9dff 0, #2a5fd6 26px, #17389a 90px, #101f63 240px, #15164f 50%, #35205a 78%, #6a3158 100%); }
+/* 2. The night sky. The edge of the Earth is one very large oval, with a second, 15% larger one behind it as its glow.
+   (A shadow would be simpler, but at this size browsers draw it with visible square edges.) */
+.night { z-index: 0; margin-top: -78px; }
+.rim { position: absolute; z-index: -3; left: 50%; top: -15%; width: 299vw; height: 230%; margin-left: -149.5vw; background: radial-gradient(closest-side, #e2f4ff 87.05%, rgba(128, 196, 255, .85) 87.3%, rgba(78, 146, 255, .45) 89%, rgba(54, 102, 240, .18) 93%, rgba(54, 102, 240, 0) 100%); }
+.air { position: absolute; inset: 0; z-index: -2; clip-path: ellipse(130vw 100% at 50% 100%); background: linear-gradient(#5f9dff 0, #2a5fd6 24px, #17389a 78px, #11236c 170px, #101d5c 300px, #15164f 50%, #35205a 78%, #6a3158 100%); }
 .air::after { content: ""; position: absolute; inset: 120px 0 0; background: url(/links/img/stars.svg) 30% 0 / 900px 1500px; opacity: .8; -webkit-mask: linear-gradient(transparent, #000 160px, #000 60%, transparent 92%); mask: linear-gradient(transparent, #000 160px, #000 60%, transparent 92%); }
 .night-clouds { position: absolute; z-index: -1; top: 96px; left: 50%; width: max(150vw, 900px); max-width: none; transform: translateX(-50%); mix-blend-mode: screen; opacity: .85; }
-.night .fact { top: 150px; }
+.night .fact { top: 160px; text-shadow: 0 0 5px #11236c, 0 0 16px #11236c; }
 .figure { position: relative; width: min(78vw, 400px); margin: 230px auto 0; }
 .figure img { width: 100%; height: auto; opacity: .8; }
 .figure svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .figure polyline { fill: none; stroke: #cfe0ff; stroke-width: 2; stroke-opacity: .75; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 2.6s .2s ease-out; }
 .js .figure:not(.seen) polyline { stroke-dashoffset: 1; }
 .figure circle { fill: #fff; }
-.figure .halo circle { fill: #a9c8ff; opacity: .28; }
-.night .words { margin-top: -70px; padding-bottom: 150px; }
+.figure .halo circle { fill: #a9c8ff; opacity: .34; animation: shine 2.8s ease-in-out infinite alternate; }
+.figure .halo circle:nth-child(2n) { animation-delay: -1.3s; }
+.figure .halo circle:nth-child(3n) { animation-delay: -2.1s; }
+@keyframes shine { from { opacity: .08; } to { opacity: .5; } }
+.night .words { margin-top: -70px; padding-bottom: 150px; scroll-margin-top: 40vh; }
+.gems .words { scroll-margin-top: 50px; }
 
 /* 3. The clouds. The photo fades in under the night and out again into the light over the horizon. */
-.sky { padding: 90px 0 380px; background: linear-gradient(#6a3158 0, #7d3a56 20%, #b85f50 62%, #d98a5c 84%, #eba868 100%); }
-.sky .pic { inset: 40px 0 auto; height: 1080px; -webkit-mask: linear-gradient(transparent, #000 260px, #000 70%, transparent); mask: linear-gradient(transparent, #000 260px, #000 70%, transparent); }
-.sky .pic img { object-position: 22% 50%; }
+.sky { padding: 90px 0 380px; background: linear-gradient(#6a3158 0, #7d3a56 30%, #8f434d 64%, #cf8157 87%, #eba868 100%); }
+.sky .pic { inset: 50px 0 auto; height: 900px; -webkit-mask: linear-gradient(transparent, #000 230px, #000 68%, transparent); mask: linear-gradient(transparent, #000 230px, #000 68%, transparent); }
+.sky .pic img { object-position: 38% 50%; }
 .gap { height: 370px; }
 
 .sky .small { color: var(--milk); }
@@ -144,12 +158,20 @@ h1 { font-size: clamp(2.9rem, 14vw, 6.6rem); line-height: .95; }
 .open .bow { transform: rotate(-32deg) translateY(-1px); }
 .open .ask b { color: #1a7a4a; }
 
+/* A right answer in the forest lets the spores fly. */
+.gap { position: relative; }
+.spore { position: absolute; bottom: 24%; width: 6px; height: 6px; border-radius: 50%; background: #fff6dc; box-shadow: 0 0 10px 3px rgba(255, 226, 160, .75); opacity: 0; animation: rise 3.6s ease-out forwards; }
+@keyframes rise { 12% { opacity: .95; } to { opacity: 0; transform: translate(var(--x), -300px) scale(.4); } }
+
 /* 4. The horizon and the farm */
-.land { position: absolute; left: 0; right: 0; bottom: -1px; height: 330px; pointer-events: none; }
+.land { --h: 330px; position: absolute; left: 0; right: 0; bottom: -1px; height: var(--h); pointer-events: none; }
 .land i { position: absolute; inset: 0; background: 50% 100% / auto 100% repeat-x; will-change: transform; }
 .land .far { background-image: url(/links/img/land-far.svg); }
 .land .farm { background-image: url(/links/img/land-farm.svg); }
 .land .near { background-image: url(/links/img/land-near.svg); }
+/* The windmill's sails, on the spot that land.py prints (x 1455, y 303.6 in a drawing of 2400 x 640). */
+.sails { position: absolute; left: calc(50% + var(--h) * .2641); top: calc(var(--h) * .3400); width: calc(var(--h) * .2688); fill: #331a33; animation: turn 24s linear infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
 .farmland { background: #0d0714; padding: 30px 0 90px; }
 .farmland .pic { position: relative; height: auto; aspect-ratio: 1080 / 1040; -webkit-mask: linear-gradient(transparent, #000 22%, #000 62%, transparent 98%); mask: linear-gradient(transparent, #000 22%, #000 62%, transparent 98%); }
 .farmland .words { margin-top: -84px; }
@@ -160,7 +182,7 @@ h1 { font-size: clamp(2.9rem, 14vw, 6.6rem); line-height: .95; }
 .forest .gap { height: 78vw; max-height: 420px; }
 
 /* 6. The soil, and what is planted in it */
-.soil { background: linear-gradient(#0a0705 0, #20120b 140px, #1b0f0c 55%, #150b1c 100%); padding: 150px 0 120px; }
+.soil { background: linear-gradient(#0a0705 0, #20120b 140px, #1b0f0c 55%, #150b1c 100%); padding: 150px 0 340px; }
 .soil::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url(/links/img/roots.svg) 50% 0 / auto 760px repeat-x; -webkit-mask: linear-gradient(transparent, #000 170px, #000 55%, transparent); mask: linear-gradient(transparent, #000 170px, #000 55%, transparent); }
 .soil h2 { font-size: clamp(2.5rem, 11vw, 4.4rem); line-height: .98; margin-top: 130px; }
 .seeds { list-style: none; padding: 0; margin-top: 26px; }
@@ -173,7 +195,10 @@ h1 { font-size: clamp(2.9rem, 14vw, 6.6rem); line-height: .95; }
 
 /* 7. The gems: first the words, then the whole jar, then the buttons */
 .gems { padding: 110px 0 120px; background: linear-gradient(#150b1c 0, #26114a 330px, #3a1770 620px, #2a1050 1200px, #1a0b33 100%); }
+.gems::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 250px; background: url(/links/img/crystals.svg) 50% 100% / auto 100% repeat-x; -webkit-mask: linear-gradient(#000 48%, transparent 98%); mask: linear-gradient(#000 48%, transparent 98%); }
 .gems .fact { margin-bottom: 110px; }
+.spark { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); fill: #fff; animation: spark 4.2s var(--d) ease-in-out infinite; }
+@keyframes spark { 0%, 42%, 100% { opacity: 0; transform: scale(.2) rotate(0); } 20% { opacity: 1; transform: scale(1) rotate(45deg); } }
 .gems .jar { position: relative; z-index: -1; aspect-ratio: 1080 / 1784; margin-top: -40px; -webkit-mask: linear-gradient(transparent, #000 13%, #000 72%, transparent 98%); mask: linear-gradient(transparent, #000 13%, #000 72%, transparent 98%); }
 .gems .under { margin-top: -30%; }
 .bomber { display: flex; align-items: center; gap: 16px; margin-top: 54px; padding-top: 26px; border-top: 1px solid rgba(255, 243, 224, .2); text-decoration: none; }
@@ -183,7 +208,9 @@ h1 { font-size: clamp(2.9rem, 14vw, 6.6rem); line-height: .95; }
 .bomber u { text-underline-offset: 3px; text-decoration-color: var(--sun); text-decoration-thickness: 2px; font-weight: 700; color: var(--milk); }
 
 /* 8. Hot rock: all the other links */
-.rock { padding: 90px 0 60px; background: linear-gradient(#1a0b33 0, #2a0d24 30%, #4a1518 100%); }
+.rock { padding: 130px 0 60px; background: linear-gradient(#1a0b33 0, #2a0d24 30%, #4a1518 100%); }
+.stone { position: relative; width: 132px; margin: 0 auto 34px; border-radius: 50%; box-shadow: 0 0 70px 16px rgba(214, 200, 255, .42); }
+.stone img { width: 100%; height: auto; }
 .rock h2 { font-size: clamp(2.5rem, 11vw, 4.4rem); margin-top: 120px; }
 .more { list-style: none; padding: 0; margin-top: 26px; }
 .more a { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 58px; padding: 12px 2px; border-top: 1px solid rgba(255, 243, 224, .24); text-decoration: none; font-weight: 700; font-size: 1.08rem; line-height: 1.25; }
@@ -192,7 +219,10 @@ h1 { font-size: clamp(2.9rem, 14vw, 6.6rem); line-height: .95; }
 
 /* 9. The middle of the Earth. The page began at the cold blue edge and ends at the white hot core. */
 .core { padding: 130px 0 calc(110px + env(safe-area-inset-bottom)); background: linear-gradient(#4a1518 0, #6d1f16 30%, #a83312 62%, #d9560f 100%); }
-.core .ball { position: absolute; z-index: -1; left: 50%; bottom: -120px; width: 150vw; height: 560px; margin-left: -75vw; border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: radial-gradient(ellipse 58% 100% at 50% 100%, #fffdf0 0, #fff3c4 45%, #ffd977 72%, #ffb347 94%, #ffa53a 100%); box-shadow: 0 0 0 2px #ffe9b0, 0 0 46px 10px #ffb04a, 0 -10px 160px 60px rgba(255, 130, 40, .8); }
+.core .ball { position: absolute; z-index: -1; left: 50%; bottom: -904px; width: 240vw; height: 1568px; margin-left: -120vw; background: radial-gradient(closest-side, #fffdf0 0, #fff3c4 28%, #ffd977 45%, #ffb347 58%, #ffa53a 62.4%, #ffeebf 62.5%, #ffc063 63%, rgba(255, 140, 48, .62) 68%, rgba(255, 112, 32, .26) 80%, rgba(255, 112, 32, 0) 100%); }
+.core .ball::after { content: ""; position: absolute; inset: 0; background: radial-gradient(closest-side, rgba(255, 196, 100, 0) 62.4%, rgba(255, 196, 100, .7) 62.6%, rgba(255, 150, 60, .3) 72%, rgba(255, 150, 60, 0) 90%); animation: breathe 3.8s ease-in-out infinite alternate; }
+@keyframes breathe { from { opacity: 0; } to { opacity: 1; } }
+.core .lead { text-shadow: 0 0 14px rgba(110, 32, 16, .9); }
 .core b { display: block; color: var(--sun); font-size: .95rem; }
 .core h2 { font-size: clamp(2.9rem, 13.4vw, 6rem); margin-top: 8px; }
 footer { width: min(100% - 60px, 400px); margin: 230px auto 0; font-size: .84rem; line-height: 1.55; color: #4a1a08; text-align: center; }
@@ -208,8 +238,23 @@ footer { width: min(100% - 60px, 400px); margin: 230px auto 0; font-size: .84rem
 .dock .here img { opacity: 1; transform: scale(1.1); box-shadow: 0 0 0 2px #120b1d, 0 0 0 4px var(--sun); }
 @media (max-width: 359px) { .high { min-width: 70px; } .dock { padding-left: 12px; } .dock li a { width: 42px; } }
 
+/* Tablets: the phone page in the middle, with pictures that stop growing and fade out at their sides. */
+@media (min-width: 520px) and (max-width: 1023px) {
+  h1 { font-size: 3.8rem; }
+  h2 { font-size: 4.5rem; }
+  .core h2, .rock h2, .soil h2 { font-size: 3.7rem; }
+  .figure { width: 400px; }
+  .farmland .pic, .forest .pic, .gems .jar { --side: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent); -webkit-mask-composite: source-in; }
+  .farmland .pic { width: 640px; margin-inline: auto; -webkit-mask-image: var(--side), linear-gradient(transparent, #000 22%, #000 62%, transparent 98%); mask: var(--side) intersect, linear-gradient(transparent, #000 22%, #000 62%, transparent 98%); }
+  .forest .pic { inset: 130px auto auto 50%; width: 700px; margin-left: -350px; -webkit-mask-image: var(--side), linear-gradient(transparent, #000 20%, #000 60%, transparent 96%); mask: var(--side) intersect, linear-gradient(transparent, #000 20%, #000 60%, transparent 96%); }
+  .forest .gap { height: 380px; }
+  .gems .jar { width: 620px; margin-inline: auto; -webkit-mask-image: var(--side), linear-gradient(transparent, #000 13%, #000 72%, transparent 98%); mask: var(--side) intersect, linear-gradient(transparent, #000 13%, #000 72%, transparent 98%); }
+  .gems .under { margin-top: -190px; }
+  .core .ball { width: 200vw; margin-left: -100vw; }
+}
+
 /* Computers: the words stand on the left and the picture gets the rest. */
-@media (min-width: 860px) {
+@media (min-width: 1024px) {
   body { font-size: 18px; }
   .words, .fact, .me, .space .hint, .home { width: min(100% - 120px, 1120px); }
   .words > *, .fact > * { max-width: 520px; }
@@ -219,30 +264,34 @@ footer { width: min(100% - 60px, 400px); margin: 230px auto 0; font-size: .84rem
   .home img { max-width: 76px; }
   .home a { font-size: .9rem; }
   .space { padding-bottom: 230px; }
+  .space .pic img { object-position: 50% 0; }
   .night { margin-top: -160px; }
   .night .fact { top: 270px; }
   .night-clouds { top: 150px; width: 130vw; }
   .figure { position: absolute; right: max(60px, 50vw - 520px); top: 250px; width: 430px; margin: 0; }
-  .night .words { margin-top: 0; padding-block: 500px 360px; }
-  .sky { padding: 60px 0 520px; }
+  .night .words { margin-top: 0; padding-block: 480px 340px; scroll-margin-top: -190px; }
+  .sky { padding: 60px 0 520px; background: linear-gradient(#6a3158 0, #7d3a56 30%, #7f3a48 62%, #cf8157 90%, #eba868 100%); }
+  .sky .small { text-shadow: 0 0 10px #5e2036; }
   .sky .pic { height: 1050px; }
   .sky .pic img { object-position: 50% 30%; }
   .gap, .forest .gap { height: 50px; }
-  .land { height: 460px; }
+  .land { --h: 460px; }
   .farmland { padding: 0; }
-  .farmland .pic { position: absolute; inset: 0 0 0 auto; width: min(100%, 1300px); height: 100%; aspect-ratio: auto; -webkit-mask: linear-gradient(90deg, transparent 6%, #000 62%), linear-gradient(transparent, #000 20%, #000 70%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent 6%, #000 62%) intersect, linear-gradient(transparent, #000 20%, #000 70%, transparent); }
-  .farmland .pic img { object-position: 60% 40%; }
+  .farmland .pic { position: absolute; inset: 0 -13vw 0 auto; width: 92vw; height: 100%; aspect-ratio: auto; -webkit-mask: linear-gradient(90deg, transparent 6%, #000 62%), linear-gradient(transparent, #000 20%, #000 70%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent 6%, #000 62%) intersect, linear-gradient(transparent, #000 20%, #000 70%, transparent); }
+  .farmland .pic img { object-position: 50% 30%; }
   .farmland .words { margin-top: 0; padding-block: 300px 260px; }
   .forest { padding: 200px 0 240px; }
-  .forest .pic { inset: 0; width: 100%; height: 100%; aspect-ratio: auto; -webkit-mask: linear-gradient(90deg, rgba(0, 0, 0, .16) 10%, #000 58%), linear-gradient(transparent, #000 24%, #000 66%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, rgba(0, 0, 0, .16) 10%, #000 58%) intersect, linear-gradient(transparent, #000 24%, #000 66%, transparent); }
-  .soil { padding: 220px 0 180px; }
+  .forest .pic { inset: 0 -9vw 0 auto; width: 104vw; height: 100%; aspect-ratio: auto; -webkit-mask: linear-gradient(90deg, rgba(0, 0, 0, .16) 10%, #000 58%), linear-gradient(transparent, #000 24%, #000 66%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, rgba(0, 0, 0, .16) 10%, #000 58%) intersect, linear-gradient(transparent, #000 24%, #000 66%, transparent); }
+  .soil { padding: 220px 0 440px; }
   .gems { padding: 160px 0 200px; }
+  .gems::before { height: 330px; }
   .gems .fact { margin-bottom: 200px; }
   .gems .jar { position: absolute; inset: 190px 0 auto auto; height: auto; width: min(66vw, 1000px); aspect-ratio: 1; margin: 0; -webkit-mask: linear-gradient(90deg, transparent, #000 46%), linear-gradient(transparent, #000 14%, #000 76%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 46%) intersect, linear-gradient(transparent, #000 14%, #000 76%, transparent); }
   .gems .under { margin-top: 30px; padding-bottom: 200px; }
   .rock { padding: 140px 0 120px; }
+  .stone { position: absolute; right: max(120px, 50vw - 440px); top: 150px; width: 240px; }
   .core { padding-top: 160px; }
-  .core .ball { width: 120vw; margin-left: -60vw; }
+  .core .ball { width: 192vw; margin-left: -96vw; }
 }
 @media (hover: hover) { .more a { transition: padding .25s var(--ease); } .more a:hover { padding-left: 10px; } }
 
@@ -264,20 +313,20 @@ footer { width: min(100% - 60px, 400px); margin: 230px auto 0; font-size: .84rem
 </script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="play" viewBox="0 0 18 18"><path d="M3.200 2.100v13.800c0 .9 1 1.400 1.700.9l10.600-6.900c.7-.4.7-1.400 0-1.800L4.900 1.200c-.7-.5-1.700 0-1.700.9z"/></symbol>
-  <symbol id="lock" viewBox="0 0 18 18"><path class="bow" d="M5 9V6a4 4 0 0 1 8 0v3"/><rect x="3" y="9" width="12" height="7.500" rx="2" fill="currentColor"/></symbol>
+  <symbol id="spark" viewBox="-10 -10 20 20"><path d="M0-10Q1.300-1.300 10 0Q1.300 1.300 0 10Q-1.300 1.300-10 0Q-1.300-1.300 0-10z"/></symbol>
 </svg>
 
 <div class="world">
 
   <!-- 1. Space -->
-  <header class="scene space" id="top" data-high="327360">
-    <div class="pic"><img src="/links/img/milkyway.webp" alt="" width="720" height="1500" fetchpriority="high"></div>
-    <div class="stars"></div>
+  <header class="scene space" id="top" data-app="top" data-high="327360">
+    <picture class="pic"><source media="(min-width: 1024px)" srcset="/links/img/milkyway-wide.webp"><img src="/links/img/milkyway.webp" alt="" width="1080" height="1900" fetchpriority="high"></picture>
+    <div class="stars"></div><i class="falling"></i>
     <div class="me"><img src="/links/img/avatar.jpg" alt="" width="40" height="40"><div>Sina Dehesh<span>Behavioral scientist. I make apps and games.</span></div></div>
     <div class="words">
-      <h1>You were going to scroll anyway.</h1>
+      <h1>You were going <span>to scroll anyway.</span></h1>
       <p class="lead">So I put everything I make on one long way down, from the stars to the middle of the Earth.</p>
-      <a class="go it-only" lang="it" href="https://sinadehesh.com/it/lo-zio-del-marketing">Hai un bar o un ristorante? Lo Zio ti aiuta</a>
+      <a class="go it-only" lang="it" href="https://sinadehesh.com/it/lo-zio-del-marketing"><span>Hai un bar o un ristorante?<br>Lo Zio ti aiuta</span></a>
     </div>
     <ul class="home">
       <li><a href="#oopscupid"><img src="/links/img/i-oopscupid.webp" alt="" width="62" height="62">OopsCupid</a></li>
@@ -291,7 +340,7 @@ footer { width: min(100% - 60px, 400px); margin: 230px auto 0; font-size: .84rem
 
   <main>
   <!-- 2. The stars: OopsCupid -->
-  <section class="scene night" id="oopscupid" aria-labelledby="h-oops">
+  <section class="scene night" data-app="oopscupid" aria-labelledby="h-oops">
     <div class="rim"></div><div class="air"></div>
     <img class="night-clouds" src="/links/img/nightclouds.webp" alt="" width="1100" height="420" loading="lazy">
     <div class="fact" data-high="264000"><b>50 miles up</b><p>The highest clouds on Earth glow here, long after sunset.</p></div>
@@ -306,23 +355,29 @@ footer { width: min(100% - 60px, 400px); margin: 230px auto 0; font-size: .84rem
         <g><circle cx="24" cy="57" r="3.500"/><circle cx="84" cy="27" r="4"/><circle cx="153" cy="25" r="6"/><circle cx="265" cy="205" r="7.500"/><circle cx="351" cy="121" r="5.500"/><circle cx="487" cy="267" r="4"/><circle cx="526" cy="532" r="6.500"/><circle cx="418" cy="354" r="5"/><circle cx="279" cy="588" r="4.500"/><circle cx="398" cy="552" r="7"/><circle cx="468" cy="525" r="4"/><circle cx="470" cy="560" r="4"/><circle cx="115" cy="274" r="4"/><circle cx="70" cy="448" r="4"/><circle cx="83" cy="532" r="5.500"/><circle cx="146" cy="755" r="6"/><circle cx="181" cy="978" r="4.500"/><circle cx="265" cy="758" r="4.500"/><circle cx="323" cy="957" r="4.500"/></g>
       </svg>
     </div>
-    <div class="words">
+    <div class="words" id="oopscupid">
       <h2 id="h-oops">OopsCupid</h2>
       <p class="lead">People have asked the stars about love for thousands of years. A quiz is quicker.</p>
       <a class="go" href="https://oopscupid.com/">Take a free quiz</a>
       <p class="small">Dating quizzes and games. Your result is on screen, no sign-up.</p>
+      <ul class="more">
+        <li><a href="https://oopscupid.com/decode-his-text">Decode his text</a></li>
+        <li><a href="https://oopscupid.com/is-it-a-situationship">Is it a situationship?</a></li>
+        <li><a href="https://oopscupid.com/am-i-delulu">Am I delulu?</a></li>
+        <li><a href="https://oopscupid.com/friend-or-frenemy">Friend or frenemy?</a></li>
+      </ul>
     </div>
   </section>
 
   <!-- 3. The clouds: CloudLock -->
-  <section class="scene sky locked" id="cloudlock" aria-labelledby="h-cloud">
-    <picture class="pic"><source media="(min-width: 860px)" srcset="/links/img/cloud-wide.webp"><img src="/links/img/cloud-tall.webp" alt="Rounded pouches of cloud hanging from the sky, lit orange by the sunset" width="1080" height="1637" loading="lazy"></picture>
+  <section class="scene sky locked" data-app="cloudlock" id="cloudlock" aria-labelledby="h-cloud">
+    <picture class="pic"><source media="(min-width: 1024px)" srcset="/links/img/cloud-wide.webp"><img data-drift=".07" src="/links/img/cloud-tall.webp" alt="Rounded pouches of cloud hanging from the sky, lit orange by the sunset" width="1080" height="1637" loading="lazy"></picture>
     <div class="words">
       <h2 id="h-cloud" data-high="45000">CloudLock</h2>
       <p class="lead">Locks your scroll apps until you name a cloud. Like this one:</p>
       <div class="gap"></div>
       <div class="ask" data-high="12000" data-right="Mammatus. Pouches of cold, wet air, often seen after the worst of a storm has passed. That is the whole app: one cloud, then your feed." data-wrong="Not that one. Look at the smooth, round pouches hanging down.">
-        <b><svg aria-hidden="true"><use href="#lock"/></svg><span>Your feed is locked</span></b>
+        <b><svg viewBox="0 0 18 18" aria-hidden="true"><path class="bow" d="M5 9V6a4 4 0 0 1 8 0v3"/><rect x="3" y="9" width="12" height="7.5" rx="2" fill="currentColor"/></svg><span>Your feed is locked</span></b>
         <h3>What is this cloud?</h3>
         <div class="picks"><button type="button">Cirrus</button><button type="button" data-yes>Mammatus</button><button type="button">Asperitas</button><button type="button">Cumulus</button></div>
         <p class="tell" role="status"></p>
@@ -330,12 +385,12 @@ footer { width: min(100% - 60px, 400px); margin: 230px auto 0; font-size: .84rem
       <a class="go" data-play="com.cloudlock.app" href="https://play.google.com/store/apps/details?id=com.cloudlock.app"><svg aria-hidden="true"><use href="#play"/></svg>Get it on Google Play</a>
       <p class="small">For Android. Free for 2 locked apps and the 10 main clouds.</p>
     </div>
-    <div class="land" data-high="1500" aria-hidden="true"><i class="far" data-move=".10"></i><i class="farm" data-move=".05"></i><i class="near"></i></div>
+    <div class="land" data-high="1500" aria-hidden="true"><i class="far" data-move=".10"></i><i class="farm" data-move=".05"><svg class="sails" viewBox="-86 -86 172 172"><path d="M-3 0L-3.6-82h12V-8z" transform="rotate(22)"/><path d="M-3 0L-3.6-82h12V-8z" transform="rotate(112)"/><path d="M-3 0L-3.6-82h12V-8z" transform="rotate(202)"/><path d="M-3 0L-3.6-82h12V-8z" transform="rotate(292)"/><circle r="5"/></svg></i><i class="near"></i></div>
   </section>
 
   <!-- 4. The farm: Merge Keeper -->
-  <section class="scene farmland" id="mergekeeper" aria-labelledby="h-merge">
-    <picture class="pic"><source media="(min-width: 860px)" srcset="/links/img/roses-wide.webp"><img src="/links/img/roses-tall.webp" alt="A farm girl in a straw hat among red roses. Her eyes are scratched out." width="1080" height="1096" loading="lazy"></picture>
+  <section class="scene farmland" data-app="mergekeeper" id="mergekeeper" aria-labelledby="h-merge">
+    <picture class="pic"><source media="(min-width: 1024px)" srcset="/links/img/roses-wide.webp"><img data-drift=".04" src="/links/img/roses-tall.webp" alt="A farm girl in a straw hat among red roses. Her eyes are scratched out." width="1080" height="1096" loading="lazy"></picture>
     <div class="words">
       <h2 id="h-merge" data-high="30">Merge Keeper</h2>
       <p class="lead">A farm merge game with a mystery. The bell tower up there is empty: who took the Golden Bell?</p>
@@ -345,14 +400,14 @@ footer { width: min(100% - 60px, 400px); margin: 230px auto 0; font-size: .84rem
   </section>
 
   <!-- 5. The forest floor: ShroomLock -->
-  <section class="scene forest locked" id="shroomlock" aria-labelledby="h-shroom">
-    <picture class="pic"><source media="(min-width: 860px)" srcset="/links/img/shroom-wide.webp"><img src="/links/img/shroom-tall.webp" alt="Red mushrooms with white spots on a dark forest floor" width="1080" height="1565" loading="lazy"></picture>
+  <section class="scene forest locked" data-app="shroomlock" id="shroomlock" aria-labelledby="h-shroom">
+    <picture class="pic"><source media="(min-width: 1024px)" srcset="/links/img/shroom-wide.webp"><img data-drift=".05" src="/links/img/shroom-tall.webp" alt="Red mushrooms with white spots on a dark forest floor" width="1080" height="1565" loading="lazy"></picture>
     <div class="words">
       <h2 id="h-shroom" data-high="0">ShroomLock</h2>
       <p class="lead">The same idea, on the forest floor: name the mushroom, get your app back.</p>
       <div class="gap"></div>
       <div class="ask cream" data-right="Fly Agaric. Poisonous. People used to crumble it into milk to kill flies, and that is how it got its name." data-wrong="Not that one. Look at the red cap with the white warts.">
-        <b><svg aria-hidden="true"><use href="#lock"/></svg><span>Your feed is locked</span></b>
+        <b><svg viewBox="0 0 18 18" aria-hidden="true"><path class="bow" d="M5 9V6a4 4 0 0 1 8 0v3"/><rect x="3" y="9" width="12" height="7.5" rx="2" fill="currentColor"/></svg><span>Your feed is locked</span></b>
         <h3>What is this mushroom?</h3>
         <div class="picks"><button type="button">Death Cap</button><button type="button">Porcini</button><button type="button">Chanterelle</button><button type="button" data-yes>Fly Agaric</button></div>
         <p class="tell" role="status"></p>
@@ -363,7 +418,7 @@ footer { width: min(100% - 60px, 400px); margin: 230px auto 0; font-size: .84rem
   </section>
 
   <!-- 6. The soil: what is coming -->
-  <section class="scene soil" id="soon" aria-labelledby="h-soon">
+  <section class="scene soil" data-app="soon" id="soon" aria-labelledby="h-soon">
     <div class="fact" data-high="-3"><b>3 feet down</b><p>One of the largest living things on Earth is a fungus in Oregon. It covers almost 4 square miles, mostly underground.</p></div>
     <div class="words">
       <h2 id="h-soon">Planted, not up yet</h2>
@@ -376,13 +431,14 @@ footer { width: min(100% - 60px, 400px); margin: 230px auto 0; font-size: .84rem
   </section>
 
   <!-- 7. The gems: Gem Jar, and Zombie Bomber below it -->
-  <section class="scene gems" id="gemjar" aria-labelledby="h-gem">
+  <section class="scene gems" data-app="gemjar" aria-labelledby="h-gem">
     <div class="fact" data-high="-300"><b>300 feet down</b><p>Amethyst is plain quartz. A trace of iron and natural radiation turned it purple.</p></div>
-    <div class="words">
+    <div class="words" id="gemjar">
       <h2 id="h-gem" data-high="-400">Gem Jar</h2>
       <p class="lead">Drop the gems. Two of a kind become the next one. Can you make the Diamond?</p>
     </div>
-    <picture class="jar pic"><source media="(min-width: 860px)" srcset="/links/img/jar-wide.webp"><img src="/links/img/jar-tall.webp" alt="A glass jar full of glowing gems with a diamond on top" width="1080" height="1784" loading="lazy"></picture>
+    <picture class="jar pic"><source media="(min-width: 1024px)" srcset="/links/img/jar-wide.webp"><img src="/links/img/jar-tall.webp" alt="A glass jar full of glowing gems with a diamond on top" width="1080" height="1784" loading="lazy">
+      <svg class="spark" aria-hidden="true" style="--x:74%;--y:10%;--s:46px;--d:0s"><use href="#spark"/></svg><svg class="spark" aria-hidden="true" style="--x:44%;--y:19%;--s:30px;--d:1.1s"><use href="#spark"/></svg><svg class="spark" aria-hidden="true" style="--x:64%;--y:56%;--s:34px;--d:2.2s"><use href="#spark"/></svg><svg class="spark" aria-hidden="true" style="--x:88%;--y:36%;--s:24px;--d:3.1s"><use href="#spark"/></svg></picture>
     <div class="words under">
       <a class="go" href="https://sinadehesh.github.io/Happy-Fruit-merge/gems/">Play in your browser</a>
       <a class="go quiet" data-play="com.sinadehesh.gemjar" href="https://play.google.com/store/apps/details?id=com.sinadehesh.gemjar"><svg aria-hidden="true"><use href="#play"/></svg>Get it on Google Play</a>
@@ -391,7 +447,8 @@ footer { width: min(100% - 60px, 400px); margin: 230px auto 0; font-size: .84rem
   </section>
 
   <!-- 8. Hot rock: all the other links -->
-  <section class="scene rock" id="more" aria-labelledby="h-more">
+  <section class="scene rock" data-app="more" id="more" aria-labelledby="h-more">
+    <div class="stone"><img src="/links/img/diamond.webp" alt="" width="132" height="132" loading="lazy"><svg class="spark" aria-hidden="true" style="--x:26%;--y:24%;--s:44px;--d:.4s"><use href="#spark"/></svg><svg class="spark" aria-hidden="true" style="--x:78%;--y:66%;--s:28px;--d:2.3s"><use href="#spark"/></svg></div>
     <div class="fact" data-high="-528000"><b>100 miles down</b><p>Most diamonds were made around here, deep in the hot rock.</p></div>
     <div class="words">
       <h2 id="h-more">Everything else</h2>
@@ -410,7 +467,7 @@ footer { width: min(100% - 60px, 400px); margin: 230px auto 0; font-size: .84rem
   </section>
 
   <!-- 9. The middle of the Earth -->
-  <section class="scene core" id="core" aria-labelledby="h-core">
+  <section class="scene core" data-app="core" id="core" aria-labelledby="h-core">
     <div class="ball"></div>
     <div class="words">
       <b data-high="-20903520">3,959 miles down</b>
@@ -465,12 +522,24 @@ document.querySelectorAll('.ask').forEach(function (box) {
       scene.classList.add('open');
       box.querySelector('b span').textContent = 'Unlocked';
       tell.textContent = box.dataset.right;
+      if (navigator.vibrate) navigator.vibrate(15);
+      if (box.classList.contains('cream') && !matchMedia('(prefers-reduced-motion: reduce)').matches) spores(scene.querySelector('.gap'));
     } else {
       b.classList.add('no');
       tell.textContent = box.dataset.wrong;
     }
   });
 });
+
+function spores(place) {
+  for (var i = 0; i < 34; i++) {
+    var dot = document.createElement('i');
+    dot.className = 'spore';
+    dot.style.cssText = 'left:' + (4 + Math.random() * 90) + '%;--x:' + (Math.random() * 90 - 45) + 'px;animation-delay:' + (Math.random() * 1.2) + 's';
+    dot.addEventListener('animationend', function () { this.remove(); });
+    place.appendChild(dot);
+  }
+}
 
 // How high the visitor is, which app is on screen, and the slow drift of the hills.
 (function () {
@@ -481,6 +550,7 @@ document.querySelectorAll('.ask').forEach(function (box) {
   var links = [].slice.call(dock.querySelectorAll('li a'));
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var moving = still ? [] : [].slice.call(document.querySelectorAll('[data-move]'));
+  var drifting = still ? [] : [].slice.call(document.querySelectorAll('[data-drift]'));
   var at = [], tops = [], asked = false, last = '';
 
   function top(e) { return e.getBoundingClientRect().top + scrollY; }
@@ -504,11 +574,15 @@ document.querySelectorAll('.ask').forEach(function (box) {
     now = words(now).join('|');
     if (now !== last) { last = now; strong.textContent = now.split('|')[0]; under.textContent = now.split('|')[1]; }
     dock.classList.toggle('on', row.getBoundingClientRect().bottom < 0);
-    var here = '#' + scenes[find(tops, y)].id;
+    var here = '#' + scenes[find(tops, y)].dataset.app;
     links.forEach(function (a) { a.classList.toggle('here', a.hash === here); });
     moving.forEach(function (m) {
       var r = m.parentNode.getBoundingClientRect();
       if (r.bottom > -200 && r.top < innerHeight + 200) m.style.transform = 'translate3d(0,' + ((r.bottom - innerHeight) * +m.dataset.move).toFixed(1) + 'px,0)';
+    });
+    drifting.forEach(function (m) {
+      var r = m.parentNode.getBoundingClientRect();
+      if (r.bottom > -200 && r.top < innerHeight + 200) m.style.transform = 'translate3d(0,' + ((innerHeight / 2 - r.top - r.height / 2) * +m.dataset.drift).toFixed(1) + 'px,0)';
     });
   }
   function ask() { if (!asked) { asked = true; requestAnimationFrame(draw); } }

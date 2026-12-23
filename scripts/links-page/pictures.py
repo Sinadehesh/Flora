@@ -65,20 +65,28 @@ def grain(im, amount=5):
 
 
 def milkyway():
-    """The band of the Milky Way behind the title. Only the dust: the stars are drawn by the page itself."""
-    w, h = 720, 1500
-    y, x = np.mgrid[0:h, 0:w].astype('float32')
-    # A band from the bottom left to the top right, wavy at its edges.
-    d = ((x - w * 0.62) * 0.80 + (y - h * 0.34) * 0.60) / w + (fbm(w, h, 3) - 0.5) * 0.35
-    band = np.exp(-(d / 0.23) ** 2)
-    dust = fbm(w, h, 5, 6)
-    lanes = smooth(fbm(w, h, 4, 6), 0.42, 0.62) * np.exp(-(d / 0.10) ** 2)
-    light = band * smooth(dust, 0.28, 0.80) * (1 - 0.86 * lanes)
-    warm = np.exp(-(d / 0.11) ** 2) * smooth(fbm(w, h, 3), 0.45, 0.8) * (1 - lanes)
-    base = np.array([5, 7, 20], 'float32')
-    rgb = base + light[..., None] * np.array([92, 98, 168]) + warm[..., None] * np.array([120, 62, 58])
-    rgb += (smooth(fbm(w, h, 2), 0.5, 0.9) * 0.5)[..., None] * np.array([22, 14, 60])
-    save(Image.fromarray(np.clip(rgb + rng.normal(0, 1.6, (h, w, 1)), 0, 255).astype('uint8')), 'milkyway.webp', 62)
+    """The Milky Way behind the title: dust, dark lanes and thousands of faint stars. The bright stars are drawn by the page."""
+    global rng
+    for name, w, h, mid, tilt, wide, seed in (('milkyway.webp', 1080, 1900, (0.86, 0.26), (0.86, 0.51), 1.05, 5),
+                                              ('milkyway-wide.webp', 1920, 1150, (0.70, 0.40), (0.62, 0.78), 1.5, 8)):
+        rng = np.random.default_rng(seed)
+        y, x = np.mgrid[0:h, 0:w].astype('float32')
+        size = min(w, h)
+        # A band from the bottom left to the top right, wavy at its edges.
+        d = ((x - w * mid[0]) * tilt[0] + (y - h * mid[1]) * tilt[1]) / size + (fbm(w, h, 3) - 0.5) * 0.35
+        band = np.exp(-(d / (0.23 * wide)) ** 2)
+        dust = fbm(w, h, 7, 6)
+        lanes = smooth(fbm(w, h, 7, 6), 0.42, 0.60) * np.exp(-(d / (0.11 * wide)) ** 2)
+        light = band * smooth(dust, 0.28, 0.80) * (1 - 0.90 * lanes)
+        warm = np.exp(-(d / (0.11 * wide)) ** 2) * smooth(fbm(w, h, 4), 0.42, 0.8) * (1 - lanes)
+        rgb = np.array([5, 7, 20], 'float32') + light[..., None] * np.array([96, 100, 172]) + warm[..., None] * np.array([132, 70, 66])
+        rgb += (smooth(fbm(w, h, 2), 0.5, 0.9) * 0.5)[..., None] * np.array([22, 14, 60])
+        # Star dust: far more of it where the band is bright, hardly any in the dark lanes.
+        chance = (0.0012 + 0.060 * light + 0.045 * warm) * (rng.random((h, w)) ** 2)
+        grains = (rng.random((h, w)) < chance) * rng.gamma(1.3, 34, (h, w))
+        glow = np.asarray(Image.fromarray(np.clip(grains, 0, 255).astype('uint8')).filter(ImageFilter.GaussianBlur(0.8)), 'float32')
+        rgb += (glow * 2.6)[..., None] * np.array([1.0, 0.96, 0.98])
+        save(Image.fromarray(np.clip(rgb, 0, 255).astype('uint8')), name, 58)
 
 
 def nightclouds():
@@ -125,7 +133,8 @@ def oopsicon():
 def cloud():
     """The sky of the CloudLock scene: one tall cut for phones, one wide cut for computers."""
     im = Image.open(SRC / 'mammatus-1.jpg').convert('RGB')
-    tall = crop(im, 330, 0, 330 + 440, 667, 1080).filter(ImageFilter.GaussianBlur(1.2))
+    im = ImageEnhance.Color(ImageEnhance.Contrast(im).enhance(1.22)).enhance(1.08)
+    tall = crop(im, 330, 0, 330 + 440, 667, 1080).filter(ImageFilter.GaussianBlur(1.0))
     save(grain(tall, 4), 'cloud-tall.webp', 60)
     wide = crop(im, 0, 0, 1000, 667, 1800).filter(ImageFilter.GaussianBlur(1.0))
     save(grain(wide, 4), 'cloud-wide.webp', 58)
